@@ -78,7 +78,7 @@ public class AuthServiceImpl implements authService {
 
         String token = jwtService.generateToken(userDetails);
 
-        return buildResponse(savedUser, token);
+        return buildResponse(savedUser, token, "Register successFully");
     }
 
 
@@ -116,18 +116,20 @@ public class AuthServiceImpl implements authService {
         // Generate JWT
         String token = jwtService.generateToken(userDetails);
 
-        return buildResponse(user, token);
+        return buildResponse(user, token, "Login successfully");
     }
 
-    private LoginResponseDTO buildResponse(User user, String token) {
+    private LoginResponseDTO buildResponse(User user, String token, String message) {
 
         UserResponseDTO userResponse = UserMapper.EntitytoResponse(user);
 
         return new LoginResponseDTO(
+                message,
+                userResponse,
                 token,
                 "Bearer",
-                jwtService.getExpirationMs(),
-                userResponse
+                jwtService.getExpirationMs()
+
         );
     }
 }
