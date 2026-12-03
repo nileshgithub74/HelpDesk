@@ -3,12 +3,13 @@ package com.helpdesk.helpdesk.user.service;
 import com.helpdesk.helpdesk.user.dto.UserRequestDTO;
 import com.helpdesk.helpdesk.user.dto.UserResponseDTO;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 
-import java.util.List;
+
 
 public interface UserService {
 
-    List<UserResponseDTO> getAllUsers();
+    Page<UserResponseDTO> getAllUsers(int page, int size, String sortBy, String direction);
 
     UserResponseDTO createUsers(@Valid UserRequestDTO userRequestDTO);
 

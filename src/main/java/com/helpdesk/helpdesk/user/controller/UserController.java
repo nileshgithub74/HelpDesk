@@ -6,6 +6,7 @@ import com.helpdesk.helpdesk.user.dto.UserRequestDTO;
 import com.helpdesk.helpdesk.user.dto.UserResponseDTO;
 import com.helpdesk.helpdesk.user.service.UserService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,15 +28,23 @@ public class UserController {
     //get users;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<UserResponseDTO>>> getAllUsers() {
+    public ResponseEntity<ApiResponse<Page<UserResponseDTO>>> getAllUsers(
 
-        List<UserResponseDTO> allusers = userService.getAllUsers();
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "DESC") String direction
 
-        ApiResponse<List<UserResponseDTO>> response = new ApiResponse<>(true,
-                allusers,
-                "users Fetched Successfully",
+    ) {
+
+        Page<UserResponseDTO> allUsers =
+                 userService.getAllUsers(page, size, sortBy, direction);
+
+        ApiResponse<Page<UserResponseDTO>> response = new ApiResponse<>(
+                true,
+                allUsers,
+                "Users fetched successfully",
                 LocalDateTime.now()
-
         );
 
         return ResponseEntity.status(HttpStatus.OK).body(response);

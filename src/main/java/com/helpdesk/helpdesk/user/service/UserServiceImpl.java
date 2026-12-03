@@ -8,6 +8,8 @@ import com.helpdesk.helpdesk.user.enums.UserStatus;
 import com.helpdesk.helpdesk.user.mapper.UserMapper;
 import com.helpdesk.helpdesk.user.repository.UserRepository;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.*;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,19 +22,24 @@ import static com.helpdesk.helpdesk.user.mapper.UserMapper.*;
 @Service
 public class UserServiceImpl implements UserService {
 
-    private UserRepository userRepository;
+    private final  UserRepository userRepository;
 
     public UserServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
-    @Override
-    public List<UserResponseDTO> getAllUsers() {
+   @Override
+    public Page getAllUsers(int page, int size, String sortBy, String direction) {
 
-        List<User> user = userRepository.findAllAndNotDeleted();
+        Sort sort = direction.equalsIgnoreCase("DESC") ?
+                Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<User> user = userRepository.findAllAndNotDeleted(pageable);
 
         // convert this to the response dto;
-        return user.stream().map(UserMapper::EntitytoResponse).toList();
+        return  user.map(UserMapper::EntitytoResponse);
 
 
     }
