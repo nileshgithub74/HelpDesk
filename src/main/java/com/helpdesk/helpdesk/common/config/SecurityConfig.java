@@ -42,10 +42,19 @@ public class SecurityConfig {
                                 "/api/auth/login"
                         ).permitAll()
 
+                        .requestMatchers("/api/admin/**")
+                            .hasRole("ADMIN")
+
+                        .requestMatchers("/api/agent/**")
+                               .hasAnyRole("ADMIN", "AGENT")
+
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**"
                         ).permitAll()
+
+                        .requestMatchers("/api/customer/**")
+                                 .hasRole("CUSTOMER")
 
                         .anyRequest().authenticated()
                 )

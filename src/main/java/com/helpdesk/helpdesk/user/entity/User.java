@@ -4,6 +4,7 @@ package com.helpdesk.helpdesk.user.entity;
 import com.helpdesk.helpdesk.user.enums.UserRole;
 import com.helpdesk.helpdesk.user.enums.UserStatus;
 import jakarta.persistence.*;
+
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
@@ -18,6 +19,7 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "users")
 @EntityListeners(AuditingEntityListener.class)
+
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,10 +42,12 @@ public class User {
 
 
     @Enumerated(EnumType.STRING)
-    private UserRole role;
+    @Column(nullable = false)
+    private UserRole role = UserRole.CUSTOMER;
 
     @Enumerated(EnumType.STRING)
-    private UserStatus status;
+    @Column(nullable = false)
+    private UserStatus status = UserStatus.ACTIVE;
 
     @CreatedDate
     private LocalDateTime createdAt;
